@@ -7,7 +7,7 @@
   "port": 8085,
   "categories": ["utilities"],
   "description": "Tiny file server",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "master",
   "source": "https://github.com/prasathmani/tinyfilemanager",
   "exposable": true,
