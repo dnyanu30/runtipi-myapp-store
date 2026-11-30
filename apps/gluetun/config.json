@@ -8,7 +8,7 @@
   "categories": ["utilities", "network"],
   "description": "Gluetun is a thin VPN client container supporting OpenVPN and WireGuard across dozens of VPN providers, allowing other containers to route traffic through its network stack.",
   "tipi_version": 1,
-  "version": "latest",
+  "version": "3.40.0",
   "source": "https://github.com",
   "exposable": false,
   "no_gui": true,

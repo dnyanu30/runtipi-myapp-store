@@ -3,7 +3,7 @@ x-runtipi:
 
 services:
   gluetun:
-    image: qdm12/gluetun:latest
+    image: qmcgaw/gluetun:v3.40.0
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
