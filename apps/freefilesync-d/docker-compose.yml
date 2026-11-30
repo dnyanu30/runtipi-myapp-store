@@ -5,10 +5,10 @@ services:
     volumes:
       - /home/dnyanu30/runtipi/app-data/dstore/freefilesync-d/data:/config
       - /opt/appdata:/Source:ro
-      - /mnt/SSD1/All_Backup:/Destination
+      - /mnt/SSD1/All_Backup:/Destination:rw
     environment:
-      - PUID=0
-      - PGID=0
+      - USER_ID=1000
+      - GROUP_ID=1000
       - TZ=America/New_York
       - WEB_FILE_MANAGER=1
       - DARK_MODE=1
