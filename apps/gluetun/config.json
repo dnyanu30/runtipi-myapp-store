@@ -21,38 +21,27 @@
       "type": "text",
       "label": "VPN Service Provider (e.g., mullvad, protonvpn, surfshark)",
       "env_variable": "GLUETUN_PROVIDER",
+      "default": "purevpn",
       "required": true
     },
     {
       "type": "text",
       "label": "VPN Type (wireguard or openvpn)",
       "env_variable": "GLUETUN_TYPE",
-      "default": "wireguard",
+      "default": "openvpn",
       "required": true
-    },
-    {
-      "type": "password",
-      "label": "WireGuard Private Key (if using WireGuard)",
-      "env_variable": "GLUETUN_WG_PRIVATE_KEY",
-      "required": false
-    },
-    {
-      "type": "text",
-      "label": "WireGuard Addresses (e.g., 10.64.0.1/32)",
-      "env_variable": "GLUETUN_WG_ADDRESSES",
-      "required": false
     },
     {
       "type": "text",
       "label": "OpenVPN Username (if using OpenVPN)",
       "env_variable": "GLUETUN_OPENVPN_USER",
-      "required": false
+      "required": true
     },
     {
       "type": "password",
       "label": "OpenVPN Password (if using OpenVPN)",
       "env_variable": "GLUETUN_OPENVPN_PASSWORD",
-      "required": false
+      "required": true
     },
     {
       "type": "text",
