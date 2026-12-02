@@ -19,16 +19,16 @@
   "form_fields": [
     {
       "type": "text",
-      "label": "VPN Service Provider (e.g., mullvad, protonvpn, surfshark)",
+      "label": "VPN Service Provider (custom or purevpn)",
       "env_variable": "GLUETUN_PROVIDER",
-      "default": "purevpn",
+      "default": "custom",
       "required": true
     },
     {
       "type": "text",
       "label": "VPN Type (wireguard or openvpn)",
       "env_variable": "GLUETUN_TYPE",
-      "default": "openvpn",
+      "default": "wireguard",
       "required": true
     },
     {
@@ -45,9 +45,8 @@
     },
     {
       "type": "text",
-      "label": "Server Countries (comma-separated, e.g.United States, India)",
+      "label": "Server Countries (enter only if openvpn, e.g.United States, India)",
       "env_variable": "GLUETUN_COUNTRIES",
-      "default": "United States",
       "required": true
     },
     {
