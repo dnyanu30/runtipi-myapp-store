@@ -1,20 +1,15 @@
-x-runtipi:
-  schema_version: 2
-
 services:
   gluetun:
-    image: qmcgaw/gluetun:v3.40.0
+    image: qmcgaw/gluetun:latest
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
     devices:
       - /dev/net/tun:/dev/net/tun
     ports:
-      # HTTP control server (used by Runtipi health/UI routing)
-      - "${APP_PORT}:8000/tcp"
-      # Optional: HTTP proxy and Shadowsocks ports
-      - "8888:8888/tcp"
-      - "8388:8388/tcp"
+      - 8888:8888/tcp # HTTP proxy (optional)
+      - 8388:8388/tcp # Shadowsocks (optional)
+      ## Add Web UI ports here for apps you route through Gluetun (e.g., 8080:8080) ##
       # Optional: Expose MeTube's web UI port if attaching MeTube to Gluetun
       - "8081:8081/tcp"
     volumes:
@@ -22,13 +17,22 @@ services:
     environment:
       - VPN_SERVICE_PROVIDER=${GLUETUN_PROVIDER}
       - VPN_TYPE=${GLUETUN_TYPE}
-      - WIREGUARD_PRIVATE_KEY=${GLUETUN_WG_PRIVATE_KEY}
-      - WIREGUARD_ADDRESSES=${GLUETUN_WG_ADDRESSES}
       - OPENVPN_USER=${GLUETUN_OPENVPN_USER}
       - OPENVPN_PASSWORD=${GLUETUN_OPENVPN_PASSWORD}
+      - OPENVPN_PROTOCOL=udp
       - SERVER_COUNTRIES=${GLUETUN_COUNTRIES}
-      - FIREWALL_OUTBOUND_SUBNETS=${GLUETUN_LAN_SUBNET}
+      - UPDATER_PERIOD=24h
+      - WIREGUARD_PRIVATE_KEY=${GLUETUN_WG_PRIVATE_KEY}
+      - WIREGUARD_ADDRESSES=${GLUETUN_WG_ADDRESSES}
+      - WIREGUARD_PUBLIC_KEY=${SERVER_PUBLIC_KEY}
+      - WIREGUARD_ENDPOINT_IP=${ENDPOINT_IP}
+      - WIREGUARD_ENDPOINT_PORT=${ENDPOINT_PORT}
+      - WIREGUARD_PRESHARED_KEY=${GLUETUN_WG_PRESHARED_KEY}
       - TZ=${TZ}
+      #- FIREWALL_OUTBOUND_SUBNETS=${GLUETUN_LAN_SUBNET}
     x-runtipi:
       is_main: true
-      internal_port: 8000
+      #internal_port: 8000
+
+x-runtipi:
+  schema_version: 2

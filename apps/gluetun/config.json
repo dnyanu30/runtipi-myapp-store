@@ -8,7 +8,7 @@
   "categories": ["utilities", "network"],
   "description": "Gluetun is a thin VPN client container supporting OpenVPN and WireGuard across dozens of VPN providers, allowing other containers to route traffic through its network stack.",
   "tipi_version": 1,
-  "version": "3.40.0",
+  "version": "latest",
   "source": "https://github.com",
   "exposable": false,
   "no_gui": true,
@@ -35,25 +35,55 @@
       "type": "text",
       "label": "OpenVPN Username (if using OpenVPN)",
       "env_variable": "GLUETUN_OPENVPN_USER",
-      "required": true
+      "required": false
     },
     {
       "type": "password",
       "label": "OpenVPN Password (if using OpenVPN)",
       "env_variable": "GLUETUN_OPENVPN_PASSWORD",
-      "required": true
-    },
-    {
-      "type": "text",
-      "label": "Server Countries (comma-separated, e.g., Switzerland)",
-      "env_variable": "GLUETUN_COUNTRIES",
       "required": false
     },
     {
       "type": "text",
-      "label": "Local LAN Subnet (e.g., 192.168.1.0/24)",
-      "env_variable": "GLUETUN_LAN_SUBNET",
-      "default": "192.168.1.0/24",
+      "label": "Server Countries (comma-separated, e.g.United States, India)",
+      "env_variable": "GLUETUN_COUNTRIES",
+      "default": "United States",
+      "required": true
+    },
+    {
+      "type": "text",
+      "label": "Private key for WG form .conf profile file",
+      "env_variable": "GLUETUN_WG_PRIVATE_KEY",
+      "required": false
+    },
+    {
+      "type": "text",
+      "label": "Address field for WG form .conf profile file",
+      "env_variable": "GLUETUN_WG_ADDRESSES",
+      "required": false
+    },
+    {
+      "type": "text",
+      "label": "Public key field for WG form .conf profile file",
+      "env_variable": "SERVER_PUBLIC_KEY",
+      "required": false
+    },
+    {
+      "type": "text",
+      "label": "Endpint address for WG form .conf profile file",
+      "env_variable": "ENDPOINT_IP",
+      "required": false
+    },
+    {
+      "type": "text",
+      "label": "Endpint Port for WG form .conf profile file",
+      "env_variable": "ENDPOINT_PORT",
+      "required": false
+    },
+    {
+      "type": "text",
+      "label": "Preshared key for WG form .conf profile file",
+      "env_variable": "GLUETUN_WG_PRESHARED_KEY",
       "required": false
     }
   ]
