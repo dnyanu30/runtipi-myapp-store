@@ -4,11 +4,12 @@ services:
     container_name: samba
     restart: unless-stopped
     volumes:
-      - /home/dnyanu30/runtipi/media/data/roms:/shared:rw
+      - /home/dnyanu30/runtipi/media/data/roms:/shared
     environment:
       - NAME=${SAMBA_NAME}
       - USER=${SAMBA_USER}
       - PASS=${SAMBA_PASS}
+      - RW="true"
     ports:
       - 445:445
     x-runtipi:
