@@ -1,0 +1,20 @@
+services:
+  samba-d:
+    image: dockurr/samba:latest
+    container_name: samba
+    restart: unless-stopped
+    volumes:
+      - /home/dnyanu30/runtipi/media/data/roms:/shared
+    environment:
+      - USER_ID=1000
+      - GROUP_ID=1000
+      - NAME: ${SAMBA_NAME}
+      - USER: ${SAMBA_USER}
+      - PASS: ${SAMBA_PASS}
+      - RW: "false"
+    x-runtipi:
+      is_main: true
+      internal_port: 445
+
+x-runtipi:
+  schema_version: 2

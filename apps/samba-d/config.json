@@ -1,0 +1,46 @@
+{
+  "$schema": "https://runtipi.io",
+  "id": "samba-d",
+  "name": "Samba",
+  "available": true,
+  "exposable": false,
+  "no_gui": true,
+  "dynamic_config": true,
+  "port": 445,
+  "version": "latest",
+  "tipi_version": 1,
+  "categories": ["utilities"],
+  "description": "Lightweight Samba SMB file server in a Docker container.",
+  "short_desc": "SMB network file sharing server",
+  "author": "dockur",
+  "source": "https://github.com/dockur/samba",
+  "website": "https://github.com/dockur/samba",
+  "supported_architectures": ["amd64", "arm64"],
+  "created_at": 1733230800000,
+  "updated_at": 1733230800000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Share Name",
+      "hint": "Name of the SMB network share",
+      "default": "Tipi",
+      "required": false,
+      "env_variable": "SAMBA_NAME"
+    },
+    {
+      "type": "text",
+      "label": "Username",
+      "hint": "Username to access the SMB share",
+      "required": true,
+      "env_variable": "SAMBA_USER"
+    },
+    {
+      "type": "password",
+      "label": "Password",
+      "hint": "Password to access the SMB share",
+      "min": 4,
+      "required": true,
+      "env_variable": "SAMBA_PASS"
+    }
+  ]
+}
