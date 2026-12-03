@@ -6,8 +6,6 @@ services:
     volumes:
       - /home/dnyanu30/runtipi/media/data/roms:/shared:rw
     environment:
-      - USER_ID=1000
-      - GROUP_ID=1000
       - NAME=${SAMBA_NAME}
       - USER=${SAMBA_USER}
       - PASS=${SAMBA_PASS}
