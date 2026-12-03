@@ -4,7 +4,6 @@
   "name": "Samba",
   "available": true,
   "exposable": false,
-  "no_gui": true,
   "dynamic_config": true,
   "port": 2446,
   "version": "latest",
