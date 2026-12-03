@@ -1,6 +1,6 @@
 services:
   samba-d:
-    image: dockurr/samba:latest
+    image: dockur/samba:latest
     container_name: samba
     restart: unless-stopped
     volumes:
