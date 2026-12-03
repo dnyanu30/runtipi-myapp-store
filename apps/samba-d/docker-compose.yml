@@ -10,8 +10,8 @@ services:
       - USER=${SAMBA_USER}
       - PASS=${SAMBA_PASS}
       - RW="true"
-      - USER_ID=1000
-      - GROUP_ID=1000
+      - USER_ID=0
+      - GROUP_ID=0
     ports:
       - 445:445
     x-runtipi:
