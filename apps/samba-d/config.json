@@ -6,7 +6,7 @@
   "exposable": false,
   "no_gui": true,
   "dynamic_config": true,
-  "port": 445,
+  "port": 2446,
   "version": "latest",
   "tipi_version": 1,
   "categories": ["utilities"],
