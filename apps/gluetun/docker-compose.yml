@@ -10,8 +10,12 @@ services:
       - 8888:8888/tcp # HTTP proxy (optional)
       - 8388:8388/tcp # Shadowsocks (optional)
       ## Add Web UI ports here for apps you route through Gluetun (e.g., 8080:8080) ##
-      # Optional: Expose MeTube's web UI port if attaching MeTube to Gluetun
-      - "8081:8081/tcp"
+      # Optional: Expose additional ports to Gluetun
+      - "8081:8081/tcp" #M3U Tube
+      - "9191:9191/tcp" #Dispatcher
+      - "36400:36400/tcp" #M3U Editor
+      - "3000:3000/tcp" #Stationarr
+      - "5000:5000/tcp" #XtreamFilter
     volumes:
       - ${APP_DATA_DIR}/data:/gluetun
     environment:
