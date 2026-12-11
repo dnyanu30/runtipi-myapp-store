@@ -9,7 +9,7 @@ services:
     environment:
       - PUID=1000
       - PGID=1000
-      - ARCANE_ENCRYPTION_KEY=${your-encryption-key}
+      - ARCANE_ENCRYPTION_KEY=${YOUR-ENCRYPTION-KEY}
       - TZ=${TZ}
     cgroup: host
     x-runtipi:

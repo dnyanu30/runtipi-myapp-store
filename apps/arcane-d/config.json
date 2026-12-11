@@ -17,7 +17,7 @@
     {
       "type": "text",
       "label": "Encryption Key",
-      "env_variable": "ARCANE_ENCRYPTION_KEY",
+      "env_variable": "YOUR-ENCRYPTION-KEY",
       "required": true,
       "min": 32,
       "max": 64
