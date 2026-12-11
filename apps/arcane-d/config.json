@@ -1,0 +1,32 @@
+{
+  "$schema": "https://runtipi.io",
+  "name": "Arcane",
+  "id": "arcane-d",
+  "available": true,
+  "dynamic_config": true,
+  "source": "https://github.com/getarcaneapp/arcane",
+  "website": "https://getarcane.app",
+  "short_desc": "Modern Docker and Compose management dashboard",
+  "author": "getarcaneapp",
+  "port": 3552,
+  "categories": ["utilities", "network"],
+  "description": "Manage Docker containers, Compose projects, images, volumes, networks, and remote hosts from a web dashboard.",
+  "tipi_version": 1,
+  "version": "latest",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Encryption Key",
+      "env_variable": "ARCANE_ENCRYPTION_KEY",
+      "required": true,
+      "min": 32,
+      "max": 64
+    }
+  ],
+  "https": true,
+  "exposable": true,
+  "no_gui": false,
+  "supported_architectures": ["amd64", "arm64"],
+  "created_at": 1797001380000,
+  "updated_at": 1797001380000
+}
