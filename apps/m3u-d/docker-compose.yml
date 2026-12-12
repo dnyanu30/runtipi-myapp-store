@@ -2,7 +2,7 @@ services:
   m3u-d:
     image: sparkison/m3u-editor:latest
     container_name: m3u-editor
-    network_mode: "container:gluetun_dstore-gluetun-1"
+    network_mode: "container:gluetun"
     labels:
       traefik.enable: "false"
     environment:
