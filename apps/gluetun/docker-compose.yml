@@ -1,7 +1,7 @@
 services:
-  gluetun-d:
+  gluetun:
     image: qmcgaw/gluetun:latest
-    container_name: gluetun-d
+    container_name: gluetun
     restart: unless-stopped
     cap_add:
       - NET_ADMIN

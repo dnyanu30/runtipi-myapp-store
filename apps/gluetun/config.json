@@ -1,6 +1,6 @@
 {
   "name": "Gluetun",
-  "id": "gluetun-d",
+  "id": "gluetun",
   "available": true,
   "short_desc": "Lightweight VPN client container to tunnel other Docker apps.",
   "author": "qmcgaw",
