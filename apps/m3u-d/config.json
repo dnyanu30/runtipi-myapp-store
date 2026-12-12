@@ -1,4 +1,5 @@
 {
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
   "name": "M3U Editor",
   "id": "m3u-d",
   "available": true,
@@ -30,7 +31,6 @@
       "env_variable": "M3U_PROXY_ENABLED"
     }
   ],
-  "https": true,
   "exposable": true,
   "no_gui": false,
   "supported_architectures": ["amd64", "arm64"],
