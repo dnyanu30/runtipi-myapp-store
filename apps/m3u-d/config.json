@@ -1,5 +1,4 @@
 {
-  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
   "name": "M3U Editor",
   "id": "m3u-d",
   "available": true,
