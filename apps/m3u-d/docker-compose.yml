@@ -1,0 +1,38 @@
+services:
+  m3u-d:
+    image: sparkison/m3u-editor:latest
+    container_name: m3u-editor
+    network_mode: "container:gluetun_dstore-gluetun-1"
+    labels:
+      traefik.enable: "false"
+    environment:
+      - TZ=${TZ}
+      - APP_PORT=36400
+      - ENABLE_POSTGRES=true
+      - PG_DATABASE=m3ue
+      - PG_USER=m3ue
+      - PG_PASSWORD=${M3UE_DB_PASSWORD}
+      - DB_CONNECTION=pgsql
+      - DB_HOST=localhost
+      - DB_PORT=5432
+      - DB_DATABASE=m3ue
+      - DB_USERNAME=m3ue
+      - DB_PASSWORD=${M3UE_DB_PASSWORD}
+      - REDIS_ENABLED=true
+      - M3U_PROXY_ENABLED=${M3U_PROXY_ENABLED}
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/var/www/config
+      - ${APP_DATA_DIR}/storage:/var/www/html/storage/app/public
+      - ${APP_DATA_DIR}/pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:${APP_PORT:-36400}/up"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    x-runtipi:
+      is_main: true
+      internal_port: 36400
+
+x-runtipi:
+  schema_version: 2

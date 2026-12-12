@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "name": "M3U Editor",
+  "id": "m3u-d",
+  "available": true,
+  "dynamic_config": true,
+  "source": "https://github.com/m3ue/m3u-editor",
+  "website": "https://m3ue.sparkison.dev",
+  "short_desc": "Self-hosted IPTV playlist and EPG manager with built-in stream proxy.",
+  "author": "sparkison",
+  "port": 36400,
+  "categories": ["media", "utilities"],
+  "description": "Self-hosted IPTV playlist and EPG manager with a built-in stream proxy.",
+  "tipi_version": 1,
+  "version": "latest",
+  "form_fields": [
+    {
+      "type": "password",
+      "label": "PostgreSQL Password",
+      "hint": "Password for the embedded PostgreSQL database",
+      "required": true,
+      "min": 8,
+      "env_variable": "M3UE_DB_PASSWORD"
+    },
+    {
+      "type": "boolean",
+      "label": "Enable Built-in Stream Proxy",
+      "hint": "Route IPTV streams through m3u-editor (keep enabled to route streams through Gluetun)",
+      "default": true,
+      "required": false,
+      "env_variable": "M3U_PROXY_ENABLED"
+    }
+  ],
+  "https": true,
+  "exposable": true,
+  "no_gui": false,
+  "supported_architectures": ["amd64", "arm64"],
+  "created_at": 1797001380000,
+  "updated_at": 1797001380000
+}
