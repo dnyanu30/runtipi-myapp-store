@@ -1,6 +1,7 @@
 services:
-  gluetun:
+  gluetun-d:
     image: qmcgaw/gluetun:latest
+    container_name: gluetun-d
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
@@ -14,7 +15,6 @@ services:
       - "8081:8081/tcp" #M3U Tube
       - "9191:9191/tcp" #Dispatcher
       - "36400:36400/tcp" #M3U Editor
-      - "3000:3000/tcp" #Stationarr
       - "5000:5000/tcp" #XtreamFilter
     volumes:
       - ${APP_DATA_DIR}/data:/gluetun
