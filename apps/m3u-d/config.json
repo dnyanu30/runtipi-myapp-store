@@ -12,6 +12,8 @@
   "source": "https://github.com",
   "version": "latest",
   "tipi_version": 1,
+  "created_at": 1796063192876,
+  "updated_at": 1796063192876,
   "supported_architectures": ["amd64", "arm64"],
   "form_fields": [
     {
