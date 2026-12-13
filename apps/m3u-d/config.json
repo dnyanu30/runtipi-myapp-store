@@ -1,48 +1,36 @@
 {
-  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
-  "name": "M3U Editor",
+  "name": "M3U Editor (Full VPN Lockdown)",
   "id": "m3u-d",
   "available": true,
-  "dynamic_config": true,
-  "source": "https://github.com/m3ue/m3u-editor",
-  "website": "https://m3ue.sparkison.dev",
-  "short_desc": "Self-hosted IPTV playlist and EPG manager with built-in stream proxy.",
-  "author": "sparkison",
   "port": 36400,
-  "categories": ["media", "utilities"],
-  "description": "Self-hosted IPTV playlist and EPG manager with a built-in stream proxy.",
-  "tipi_version": 1,
+  "exposable": false,
+  "dynamic_config": true,
+  "categories": ["media"],
+  "description": "Modular M3U Editor and M3U Proxy locked inside Gluetun VPN with zero IP leaks.",
+  "short_desc": "IPTV playlist & EPG manager locked behind Gluetun VPN",
+  "author": "sparkison",
+  "source": "https://github.com",
   "version": "latest",
+  "tipi_version": 1,
+  "supported_architectures": ["amd64", "arm64"],
   "form_fields": [
     {
-      "type": "password",
-      "label": "PostgreSQL Password",
-      "hint": "Password for the embedded PostgreSQL database",
-      "required": true,
-      "min": 8,
+      "type": "random",
+      "label": "Database Password",
+      "min": 32,
       "env_variable": "M3UE_DB_PASSWORD"
     },
     {
       "type": "random",
-      "label": "M3U Proxy API Token",
-      "required": true,
-      "env_variable": "M3UE_PROXY_TOKEN",
+      "label": "Redis Password",
       "min": 32,
-      "encoding": "hex",
-      "hint": "Secure authentication token for M3U proxy service"
+      "env_variable": "M3UE_REDIS_PASSWORD"
     },
     {
-      "type": "boolean",
-      "label": "Enable Built-in Stream Proxy",
-      "hint": "Route IPTV streams through m3u-editor (keep enabled to route streams through Gluetun)",
-      "default": false,
-      "required": false,
-      "env_variable": "M3UE_PROXY_ENABLED"
+      "type": "random",
+      "label": "M3U Proxy API Token",
+      "min": 32,
+      "env_variable": "M3UE_PROXY_TOKEN"
     }
-  ],
-  "exposable": true,
-  "no_gui": false,
-  "supported_architectures": ["amd64", "arm64"],
-  "created_at": 1797001380000,
-  "updated_at": 1797001380000
+  ]
 }

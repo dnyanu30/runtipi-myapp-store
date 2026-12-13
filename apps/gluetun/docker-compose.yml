@@ -14,7 +14,8 @@ services:
       # Optional: Expose additional ports to Gluetun
       - "8081:8081/tcp" #M3U Tube
       - "9191:9191/tcp" #Dispatcher
-      - "36400:36400/tcp" #M3U Editor
+      - 36400:36400 #M3U editor
+      - 38085:38085 #M3U Proxy
       - "5000:5000/tcp" #XtreamFilter
     volumes:
       - ${APP_DATA_DIR}/data:/gluetun

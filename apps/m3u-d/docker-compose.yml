@@ -1,80 +1,87 @@
-services:
-  redis:
-    image: redis:8-alpine
-    command: redis-server --port 6379 --appendonly no --save "" --maxmemory 256mb --maxmemory-policy allkeys-lru --loglevel warning
-    container_name: m3u-redis
-    network_mode: "container:gluetun"
-    volumes:
-      - ${APP_DATA_DIR}/redis:/data
-    restart: unless-stopped
-    healthcheck:
-      test: redis-cli -p 6379 ping
-      test: ["CMD", "redis-cli", "-p", "6379", "-a", "${M3UE_DB_PASSWORD}", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-  
-  m3u-proxy:
-    image: sparkison/m3u-proxy:latest
-    container_name: m3u-proxy
-    network_mode: "container:gluetun"
-    environment:
-      - TZ=${TZ}
-      - PORT=36401
-      - REDIS_ENABLED=true
-      - REDIS_HOST=127.0.0.1
-      - REDIS_PORT=6379
-      - REDIS_PASSWORD=${M3UE_DB_PASSWORD}
-      - API_TOKEN=${M3UE_PROXY_TOKEN}
-      - REDIS_DB=6
-      - ENABLE_REDIS_POOLING=true
-      - LOG_LEVEL=INFO
-    restart: unless-stopped
-    depends_on:
-      - redis
+x-runtipi:
+  schema_version: 2
 
+services:
   m3u-d:
     image: sparkison/m3u-editor:latest
     container_name: m3u-editor
+    restart: unless-stopped
+    depends_on:
+      - m3u-redis
+      - m3u-proxy
     network_mode: "container:gluetun"
-    labels:
-      traefik.enable: "false"
+    volumes:
+      - ${APP_DATA_DIR}/data:/var/www/config
+      - ${APP_DATA_DIR}/pgdata:/var/lib/postgresql/data
+      - ${APP_DATA_DIR}/storage:/var/www/html/storage/app/public
     environment:
-      - TZ=${TZ}
-      - APP_PORT=36400
+      # Core Application
+      - APP_NAME=M3U Editor
+      - APP_ENV=production
+      - APP_DEBUG=false
       - APP_URL=http://192.168.1.33:36400
-      - ENABLE_POSTGRES=true
-      - PG_DATABASE=m3ue
-      - PG_USER=m3ue
-      - PG_PASSWORD=${M3UE_DB_PASSWORD}
+      - APP_PORT=36400
+      - TZ=${TZ:-UTC}
+
+      # Embedded PostgreSQL Database
+      - POSTGRES_VERSION=17
       - DB_CONNECTION=pgsql
-      - DB_HOST=127.0.0.1
+      - DB_HOST=localhost
       - DB_PORT=5432
       - DB_DATABASE=m3ue
       - DB_USERNAME=m3ue
       - DB_PASSWORD=${M3UE_DB_PASSWORD}
-      - REDIS_ENABLED=true
-      - REDIS_HOST=127.0.0.1
-      - REDIS_PASSWORD=${M3UE_DB_PASSWORD}
-      - REDIS_PORT=6379
-      - M3U_PROXY_HOST=http://127.0.0.1
-      - M3U_PROXY_HOST=36401
-      - M3U_PROXY_ENABLED=${M3UE_PROXY_ENABLED}
-      - M3U_PROXY_TOKEN=${M3UE_PROXY_TOKEN}
-    volumes:
-      - ${APP_DATA_DIR}/data/config:/var/www/config
-      - ${APP_DATA_DIR}/storage:/var/www/html/storage/app/public
-      - ${APP_DATA_DIR}/pgdata:/var/lib/postgresql/data
-    depends_on:
-      - redis
-      - m3u-proxy
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://127.0.0.1:${APP_PORT:-36400}/up"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 60s
 
-x-runtipi:
-  schema_version: 2
+      # External Redis Connection (Connects to m3u-redis via host LAN IP)
+      - REDIS_ENABLED=false
+      - REDIS_HOST=192.168.1.33
+      - REDIS_SERVER_PORT=36790
+      - REDIS_PASSWORD=${M3UE_REDIS_PASSWORD}
+
+      # External M3U Proxy Connection (Shares Gluetun's localhost)
+      - M3U_PROXY_ENABLED=true
+      - M3U_PROXY_HOST=localhost
+      - M3U_PROXY_PORT=38085
+      - M3U_PROXY_TOKEN=${M3UE_PROXY_TOKEN}
+    x-runtipi:
+      is_main: true
+      internal_port: 36400
+
+  m3u-redis:
+    image: redis:alpine
+    container_name: m3u-redis
+    restart: unless-stopped
+    command: redis-server --requirepass ${M3UE_REDIS_PASSWORD}
+    ports:
+      - "192.168.1.33:36790:6379"
+    volumes:
+      - ${APP_DATA_DIR}/redis:/data
+
+  m3u-proxy:
+    image: sparkison/m3u-proxy:latest
+    container_name: m3u-proxy
+    restart: unless-stopped
+    depends_on:
+      - m3u-redis
+    network_mode: "container:gluetun"
+    volumes:
+      - ${APP_DATA_DIR}/proxy-streams:/tmp/m3u-proxy-streams
+      - ${APP_DATA_DIR}/proxy-logs:/app/logs
+    environment:
+      # Proxy Server Configuration
+      - PYTHONPATH=/app
+      - HOST=0.0.0.0
+      - PORT=38085
+      - ROOT_PATH=/m3u-proxy
+      - API_TOKEN=${M3UE_PROXY_TOKEN}
+      - LOG_LEVEL=INFO
+      - CLIENT_TIMEOUT=300
+      - CLEANUP_INTERVAL=60
+
+      # Redis Stream Pooling (Connects to m3u-redis via host LAN IP)
+      - REDIS_ENABLED=true
+      - REDIS_HOST=192.168.1.33
+      - REDIS_PORT=36790
+      - REDIS_PASSWORD=${M3UE_REDIS_PASSWORD}
+      - REDIS_DB=6
+      - ENABLE_REDIS_POOLING=true
