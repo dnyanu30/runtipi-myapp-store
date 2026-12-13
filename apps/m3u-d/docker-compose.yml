@@ -1,4 +1,39 @@
 services:
+  redis:
+    image: redis:8-alpine
+    command: redis-server --port 6379 --appendonly no --save "" --maxmemory 256mb --maxmemory-policy allkeys-lru --loglevel warning
+    container_name: m3u-redis
+    network_mode: "container:gluetun"
+    volumes:
+      - ${APP_DATA_DIR}/redis:/data
+    restart: unless-stopped
+    healthcheck:
+      test: redis-cli -p 6379 ping
+      test: ["CMD", "redis-cli", "-p", "6379", "-a", "${M3UE_DB_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+  
+  m3u-proxy:
+    image: sparkison/m3u-proxy:latest
+    container_name: m3u-proxy
+    network_mode: "container:gluetun"
+    environment:
+      - TZ=${TZ}
+      - PORT=36401
+      - REDIS_ENABLED=true
+      - REDIS_HOST=127.0.0.1
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${M3UE_DB_PASSWORD}
+      - API_TOKEN=${M3UE_PROXY_TOKEN}
+      - REDIS_DB=6
+      - ENABLE_REDIS_POOLING=true
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    depends_on:
+      - redis
+
   m3u-d:
     image: sparkison/m3u-editor:latest
     container_name: m3u-editor
@@ -8,25 +43,32 @@ services:
     environment:
       - TZ=${TZ}
       - APP_PORT=36400
+      - APP_URL=http://192.168.1.33:36400
       - ENABLE_POSTGRES=true
       - PG_DATABASE=m3ue
       - PG_USER=m3ue
       - PG_PASSWORD=${M3UE_DB_PASSWORD}
       - DB_CONNECTION=pgsql
-      - DB_HOST=localhost
+      - DB_HOST=127.0.0.1
       - DB_PORT=5432
       - DB_DATABASE=m3ue
       - DB_USERNAME=m3ue
       - DB_PASSWORD=${M3UE_DB_PASSWORD}
       - REDIS_ENABLED=true
-      - REDIS_HOST=localhost
+      - REDIS_HOST=127.0.0.1
       - REDIS_PASSWORD=${M3UE_DB_PASSWORD}
-      - M3U_PROXY_ENABLED=${M3U_PROXY_ENABLED}
-      - M3U_PROXY_TOKEN=${M3UE_DB_PASSWORD}
+      - REDIS_PORT=6379
+      - M3U_PROXY_HOST=http://127.0.0.1
+      - M3U_PROXY_HOST=36401
+      - M3U_PROXY_ENABLED=${M3UE_PROXY_ENABLED}
+      - M3U_PROXY_TOKEN=${M3UE_PROXY_TOKEN}
     volumes:
       - ${APP_DATA_DIR}/data/config:/var/www/config
       - ${APP_DATA_DIR}/storage:/var/www/html/storage/app/public
       - ${APP_DATA_DIR}/pgdata:/var/lib/postgresql/data
+    depends_on:
+      - redis
+      - m3u-proxy
     healthcheck:
       test: ["CMD", "curl", "-f", "http://127.0.0.1:${APP_PORT:-36400}/up"]
       interval: 30s

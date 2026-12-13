@@ -23,12 +23,21 @@
       "env_variable": "M3UE_DB_PASSWORD"
     },
     {
+      "type": "random",
+      "label": "M3U Proxy API Token",
+      "required": true,
+      "env_variable": "M3UE_PROXY_TOKEN",
+      "min": 32,
+      "encoding": "hex",
+      "hint": "Secure authentication token for M3U proxy service"
+    },
+    {
       "type": "boolean",
       "label": "Enable Built-in Stream Proxy",
       "hint": "Route IPTV streams through m3u-editor (keep enabled to route streams through Gluetun)",
-      "default": true,
+      "default": false,
       "required": false,
-      "env_variable": "M3U_PROXY_ENABLED"
+      "env_variable": "M3UE_PROXY_ENABLED"
     }
   ],
   "exposable": true,
