@@ -1,6 +1,6 @@
 services:
   m3u-redis:
-    image: redis:8-alpine
+    image: redis:7-alpine
     container_name: m3u-redis
     restart: unless-stopped
     environment:
