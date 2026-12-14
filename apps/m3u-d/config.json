@@ -1,43 +1,27 @@
 {
-  "name": "M3U Editor (Full VPN Lockdown)",
+  "name": "M3U Editor",
   "id": "m3u-d",
   "available": true,
+  "short_desc": "Self-hosted IPTV playlist, EPG, and stream proxy manager",
+  "description": "Self-hosted application for managing M3U playlists, EPG data, and stream proxying alongside M3U Proxy and Redis.",
+  "author": "m3ue",
   "port": 36400,
-  "exposable": false,
-  "dynamic_config": true,
   "categories": ["media"],
-  "description": "Modular M3U Editor and M3U Proxy locked inside Gluetun VPN with zero IP leaks.",
-  "short_desc": "IPTV playlist & EPG manager locked behind Gluetun VPN",
-  "author": "sparkison",
-  "source": "https://github.com",
-  "version": "latest",
   "tipi_version": 1,
-  "created_at": 1796063192876,
-  "updated_at": 1796063192876,
+  "version": "latest",
+  "source": "https://github.com/m3ue/m3u-editor",
+  "exposable": true,
+  "dynamic_config": true,
   "supported_architectures": ["amd64", "arm64"],
+  "created_at": 1797256980000,
+  "updated_at": 1797256980000,
   "form_fields": [
     {
-      "type": "random",
-      "label": "PostgreSQL Password",
-      "hint": "Password for the embedded PostgreSQL database",
-      "min": 32,
-      "required": false,
-      "env_variable": "M3UE_DB_PASSWORD"
-    },
-    {
-      "type": "random",
-      "label": "Redis Password",
-      "min": 32,
-      "required": false,
-      "env_variable": "M3UE_REDIS_PASSWORD"
-    },
-    {
-      "type": "random",
-      "label": "M3U Proxy API Token",
-      "env_variable": "M3UE_PROXY_TOKEN",
-      "min": 32,
-      "required": false,
-      "hint": "Secure authentication token for M3U proxy service"
+      "type": "password",
+      "label": "M3U Proxy Token",
+      "env_variable": "M3U_PROXY_TOKEN",
+      "required": true,
+      "min": 8
     }
   ]
 }
