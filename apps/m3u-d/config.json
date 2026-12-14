@@ -6,7 +6,9 @@
   "dynamic_config": true,
   "port": 36400,
   "tipi_version": 1,
-  "version": "1.0.0",
+  "version": "latest",
+  "created_at": 1797256980000,
+  "updated_at": 1797256980000,
   "categories": [
     "media",
     "utilities"
@@ -33,7 +35,6 @@
       "type": "random",
       "label": "PostgreSQL Password",
       "hint": "Automatically generated database password.",
-      "required": true,
       "min": 32,
       "env_variable": "PG_PASSWORD",
       "encoding": "hex"
@@ -42,7 +43,6 @@
       "type": "random",
       "label": "Redis Password",
       "hint": "Automatically generated Redis password.",
-      "required": true,
       "min": 32,
       "env_variable": "REDIS_PASSWORD",
       "encoding": "hex"
@@ -51,7 +51,6 @@
       "type": "random",
       "label": "M3U Proxy API Token",
       "hint": "Automatically generated proxy authentication token.",
-      "required": true,
       "min": 64,
       "env_variable": "M3U_PROXY_TOKEN",
       "encoding": "hex"
