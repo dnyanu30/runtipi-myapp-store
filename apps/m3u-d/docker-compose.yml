@@ -7,14 +7,11 @@ services:
       - APP_URL=${APP_URL}
       - APP_PORT=36400
 
-      # Embedded PostgreSQL
+      # PostgreSQL: embedded
       - ENABLE_POSTGRES=true
       - PG_DATABASE=m3ue
       - PG_USER=m3ue
       - PG_PASSWORD=${PG_PASSWORD}
-      - PG_PORT=5432
-
-      # Database connection
       - DB_CONNECTION=pgsql
       - DB_HOST=localhost
       - DB_PORT=5432
@@ -22,10 +19,10 @@ services:
       - DB_USERNAME=m3ue
       - DB_PASSWORD=${PG_PASSWORD}
 
-      # External Redis
+      # Redis: external container
       - REDIS_ENABLED=false
+      - REDIS_HOST=redis
       - REDIS_SERVER_PORT=6379
-      - REDIS_HOST=m3u-redis
       - REDIS_PASSWORD=${REDIS_PASSWORD}
 
       # External M3U Proxy
