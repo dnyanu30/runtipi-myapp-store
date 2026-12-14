@@ -40,7 +40,7 @@ services:
     restart: unless-stopped
 
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://127.0.0.1:36400/up"]
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:36400/ || wget -qO- http://127.0.0.1:36400/ >/dev/null || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 5
