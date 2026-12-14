@@ -2,26 +2,59 @@
   "name": "M3U Editor",
   "id": "m3u-d",
   "available": true,
-  "short_desc": "Self-hosted IPTV playlist, EPG, and stream proxy manager",
-  "description": "Self-hosted application for managing M3U playlists, EPG data, and stream proxying alongside M3U Proxy and Redis.",
-  "author": "m3ue",
-  "port": 36400,
-  "categories": ["media"],
-  "tipi_version": 1,
-  "version": "latest",
-  "source": "https://github.com/m3ue/m3u-editor",
   "exposable": true,
   "dynamic_config": true,
-  "supported_architectures": ["amd64", "arm64"],
-  "created_at": 1797256980000,
-  "updated_at": 1797256980000,
+  "port": 36400,
+  "tipi_version": 1,
+  "version": "1.0.0",
+  "categories": [
+    "media",
+    "utilities"
+  ],
+  "short_desc": "Self-hosted IPTV playlist and EPG manager with streaming proxy.",
+  "description": "M3U Editor provides IPTV playlist management, EPG management, Xtream API support and streaming proxy integration.",
+  "author": "M3U Editor",
+  "source": "https://github.com/m3ue/m3u-editor",
+  "website": "https://m3ue.sparkison.dev/",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
   "form_fields": [
     {
-      "type": "password",
-      "label": "M3U Proxy Token",
-      "env_variable": "M3U_PROXY_TOKEN",
+      "type": "text",
+      "label": "Application URL",
+      "hint": "Your Runtipi server address.",
+      "default": "http://192.168.1.33",
       "required": true,
-      "min": 8
+      "env_variable": "APP_URL"
+    },
+    {
+      "type": "random",
+      "label": "PostgreSQL Password",
+      "hint": "Automatically generated database password.",
+      "required": true,
+      "min": 32,
+      "env_variable": "PG_PASSWORD",
+      "encoding": "hex"
+    },
+    {
+      "type": "random",
+      "label": "Redis Password",
+      "hint": "Automatically generated Redis password.",
+      "required": true,
+      "min": 32,
+      "env_variable": "REDIS_PASSWORD",
+      "encoding": "hex"
+    },
+    {
+      "type": "random",
+      "label": "M3U Proxy API Token",
+      "hint": "Automatically generated proxy authentication token.",
+      "required": true,
+      "min": 64,
+      "env_variable": "M3U_PROXY_TOKEN",
+      "encoding": "hex"
     }
   ]
 }
