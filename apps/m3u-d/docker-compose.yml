@@ -1,60 +1,4 @@
-x-runtipi:
-  schema_version: 2
-
 services:
-  m3u-editor:
-    image: sparkison/m3u-editor:latest
-    container_name: m3u-editor
-    restart: unless-stopped
-    depends_on:
-      m3u-redis:
-        condition: service_healthy
-      m3u-proxy:
-        condition: service_healthy
-    network_mode: "container:gluetun"
-    volumes:
-      - ${APP_DATA_DIR}/data:/var/www/config
-      - ${APP_DATA_DIR}/pgdata:/var/lib/postgresql/data
-      - ${APP_DATA_DIR}/storage:/var/www/html/storage/app/public
-    environment:
-      # Core Application
-      - APP_NAME=M3U Editor
-      - APP_ENV=production
-      - APP_DEBUG=false
-      - APP_URL=http://192.168.1.33:36400
-      - APP_PORT=36400
-      - TZ=${TZ:-UTC}
-
-      # Embedded PostgreSQL Database
-      - POSTGRES_VERSION=17
-      - DB_CONNECTION=pgsql
-      - DB_HOST=localhost
-      - DB_PORT=5432
-      - DB_DATABASE=m3ue
-      - DB_USERNAME=m3ue
-      - DB_PASSWORD=${M3UE_DB_PASSWORD}
-
-      # External Redis Connection (Connects to m3u-redis via host LAN IP)
-      - REDIS_ENABLED=false
-      - REDIS_HOST=192.168.1.33
-      - REDIS_SERVER_PORT=36790
-      - REDIS_PASSWORD=${M3UE_REDIS_PASSWORD}
-
-      # External M3U Proxy Connection (Shares Gluetun's localhost)
-      - M3U_PROXY_ENABLED=true
-      - M3U_PROXY_HOST=localhost
-      - M3U_PROXY_PORT=38085
-      - M3U_PROXY_TOKEN=${M3UE_PROXY_TOKEN}
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:36400/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
-    x-runtipi:
-      is_main: true
-      internal_port: 36400
-
   m3u-redis:
     image: redis:8-alpine
     container_name: m3u-redis
@@ -106,3 +50,59 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
+  
+  m3u-d:
+    image: sparkison/m3u-editor:latest
+    container_name: m3u-editor
+    restart: unless-stopped
+    depends_on:
+      m3u-redis:
+        condition: service_healthy
+      m3u-proxy:
+        condition: service_healthy
+    network_mode: "container:gluetun"
+    volumes:
+      - ${APP_DATA_DIR}/data:/var/www/config
+      - ${APP_DATA_DIR}/pgdata:/var/lib/postgresql/data
+      - ${APP_DATA_DIR}/storage:/var/www/html/storage/app/public
+    environment:
+      # Core Application
+      - APP_NAME=M3U Editor
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - APP_URL=http://192.168.1.33:36400
+      - APP_PORT=36400
+      - TZ=${TZ}
+
+      # Embedded PostgreSQL Database
+      - POSTGRES_VERSION=17
+      - DB_CONNECTION=pgsql
+      - DB_HOST=localhost
+      - DB_PORT=5432
+      - DB_DATABASE=m3ue
+      - DB_USERNAME=m3ue
+      - DB_PASSWORD=${M3UE_DB_PASSWORD}
+
+      # External Redis Connection (Connects to m3u-redis via host LAN IP)
+      - REDIS_ENABLED=false
+      - REDIS_HOST=192.168.1.33
+      - REDIS_SERVER_PORT=36790
+      - REDIS_PASSWORD=${M3UE_REDIS_PASSWORD}
+
+      # External M3U Proxy Connection (Shares Gluetun's localhost)
+      - M3U_PROXY_ENABLED=true
+      - M3U_PROXY_HOST=localhost
+      - M3U_PROXY_PORT=38085
+      - M3U_PROXY_TOKEN=${M3UE_PROXY_TOKEN}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:36400/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    x-runtipi:
+      is_main: true
+      internal_port: 36400
+
+x-runtipi:
+  schema_version: 2
