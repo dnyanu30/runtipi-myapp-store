@@ -26,7 +26,6 @@
     {
       "type": "random",
       "label": "M3U Proxy API Token",
-      "required": true,
       "env_variable": "M3U_PROXY_TOKEN",
       "min": 32,
       "encoding": "hex",
@@ -35,7 +34,6 @@
     {
       "type": "random",
       "label": "Database Password",
-      "required": true,
       "env_variable": "PG_PASSWORD",
       "min": 32,
       "encoding": "base64",
