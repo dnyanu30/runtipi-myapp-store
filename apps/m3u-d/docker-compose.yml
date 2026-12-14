@@ -9,7 +9,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/redis:/data
     healthcheck:
-      test: ["CMD-SHELL", "redis-cli -a $${M3UE_REDIS_PASSWORD} ping | grep -q PONG || exit 1"]
+      test: ["CMD-SHELL", "redis-cli -a ${M3UE_REDIS_PASSWORD} ping | grep -q PONG || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 5
