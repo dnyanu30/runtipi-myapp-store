@@ -12,11 +12,11 @@ services:
       - 8388:8388/tcp # Shadowsocks (optional)
       ## Add Web UI ports here for apps you route through Gluetun (e.g., 8080:8080) ##
       # Optional: Expose additional ports to Gluetun
-      - "8081:8081/tcp" #M3U Tube
-      - "9191:9191/tcp" #Dispatcher
-      - 36400:36400 #M3U editor
-      - 38085:38085 #M3U Proxy
-      - "5000:5000/tcp" #XtreamFilter
+      - "192.168.1.33:8081:8081" #M3U Tube
+      - "192.168.1.33:9191:9191" #Dispatcher
+      - "192.168.1.33:36400:36400" #M3U editor
+      - "192.168.1.33:38085:38085" #M3U Proxy
+      - "192.168.1.33:5000:5000" #XtreamFilter
     volumes:
       - ${APP_DATA_DIR}/data:/gluetun
     environment:
