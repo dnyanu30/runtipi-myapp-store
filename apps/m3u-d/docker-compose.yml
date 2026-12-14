@@ -20,6 +20,7 @@ services:
       - REDIS_ENABLED=true
       - REDIS_PORT=6379
       - REDIS_HOST=m3u-redis
+      - REDIS_PASSWORD=
       - REDIS_DB=6
       - ENABLE_REDIS_POOLING=true
       - LOG_LEVEL=INFO
@@ -51,8 +52,10 @@ services:
       - DB_USERNAME=m3ue
       - DB_PASSWORD=${PG_PASSWORD}
       - REDIS_ENABLED=false
+      - REDIS_PORT=6379
       - REDIS_SERVER_PORT=6379
       - REDIS_HOST=m3u-redis
+      - REDIS_PASSWORD=
       - M3U_PROXY_ENABLED=false
       - M3U_PROXY_PORT=38085
       - M3U_PROXY_HOST=m3u-proxy
