@@ -2,13 +2,15 @@ x-runtipi:
   schema_version: 2
 
 services:
-  m3u-d:
+  m3u-editor:
     image: sparkison/m3u-editor:latest
     container_name: m3u-editor
     restart: unless-stopped
     depends_on:
-      - m3u-redis
-      - m3u-proxy
+      m3u-redis:
+        condition: service_healthy
+      m3u-proxy:
+        condition: service_healthy
     network_mode: "container:gluetun"
     volumes:
       - ${APP_DATA_DIR}/data:/var/www/config
@@ -43,12 +45,18 @@ services:
       - M3U_PROXY_HOST=localhost
       - M3U_PROXY_PORT=38085
       - M3U_PROXY_TOKEN=${M3UE_PROXY_TOKEN}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:36400/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     x-runtipi:
       is_main: true
       internal_port: 36400
 
   m3u-redis:
-    image: redis:alpine
+    image: redis:8-alpine
     container_name: m3u-redis
     restart: unless-stopped
     command: redis-server --requirepass ${M3UE_REDIS_PASSWORD}
@@ -56,13 +64,20 @@ services:
       - "192.168.1.33:36790:6379"
     volumes:
       - ${APP_DATA_DIR}/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $${M3UE_REDIS_PASSWORD} ping | grep -q PONG || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   m3u-proxy:
     image: sparkison/m3u-proxy:latest
     container_name: m3u-proxy
     restart: unless-stopped
     depends_on:
-      - m3u-redis
+      m3u-redis:
+        condition: service_healthy
     network_mode: "container:gluetun"
     volumes:
       - ${APP_DATA_DIR}/proxy-streams:/tmp/m3u-proxy-streams
@@ -85,3 +100,9 @@ services:
       - REDIS_PASSWORD=${M3UE_REDIS_PASSWORD}
       - REDIS_DB=6
       - ENABLE_REDIS_POOLING=true
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:38085/health', timeout=5)\" || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
