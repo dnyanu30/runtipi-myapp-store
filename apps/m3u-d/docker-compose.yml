@@ -1,46 +1,10 @@
 services:
-  redis:
-    image: redis:7-alpine
-    container_name: m3u-redis
-    restart: unless-stopped
-    command: redis-server --requirepass ${M3U_PROXY_TOKEN} --appendonly yes
-    volumes:
-      - ${APP_DATA_DIR}/redis-data:/data
-    healthcheck:
-      test: ["CMD-SHELL", "REDISCLI_AUTH=\"${M3U_PROXY_TOKEN}\" redis-cli ping | grep -q PONG"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 10s
-
-  m3u-proxy:
-    image: ghcr.io/m3ue/m3u-proxy:latest
-    container_name: m3u-proxy
-    restart: unless-stopped
-    environment:
-      - TZ=${TZ}
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
-      - REDIS_PASSWORD=${M3U_PROXY_TOKEN}
-      - M3U_PROXY_TOKEN=${M3U_PROXY_TOKEN}
-    volumes:
-      - ${APP_DATA_DIR}/proxy-data:/data
-    healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:38085/health || wget -qO- http://127.0.0.1:38085/health >/dev/null || exit 1"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 20s
-    depends_on:
-      redis:
-        condition: service_healthy
-
   m3u-d:
     image: ghcr.io/m3ue/m3u-editor:latest
     container_name: m3u-editor
     restart: unless-stopped
     environment:
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - REDIS_PASSWORD=${M3U_PROXY_TOKEN}
@@ -50,21 +14,35 @@ services:
       - M3U_PROXY_TOKEN=${M3U_PROXY_TOKEN}
     volumes:
       - ${APP_DATA_DIR}/data:/app/data
-      - ${APP_DATA_DIR}/storage-public:/var/www/html/storage/app/public
-    healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:36400/ || wget -qO- http://127.0.0.1:36400/ >/dev/null || exit 1"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 45s
     depends_on:
-      redis:
-        condition: service_healthy
-      m3u-proxy:
-        condition: service_healthy
+      - redis
+      - m3u-proxy
     x-runtipi:
       is_main: true
       internal_port: 36400
+
+  m3u-proxy:
+    image: ghcr.io/m3ue/m3u-proxy:latest
+    container_name: m3u-proxy
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${M3U_PROXY_TOKEN}
+      - M3U_PROXY_TOKEN=${M3U_PROXY_TOKEN}
+    volumes:
+      - ${APP_DATA_DIR}/proxy-data:/data
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:8-alpine
+    container_name: m3u-redis
+    restart: unless-stopped
+    command: redis-server --requirepass ${M3U_PROXY_TOKEN} --appendonly yes
+    volumes:
+      - ${APP_DATA_DIR}/redis-data:/data
 
 x-runtipi:
   schema_version: 2
