@@ -20,7 +20,6 @@
       "type": "random",
       "label": "PostgreSQL Password",
       "hint": "Password for the embedded PostgreSQL database",
-      "required": true,
       "min": 32,
       "env_variable": "M3UE_DB_PASSWORD"
     },
@@ -33,10 +32,8 @@
     {
       "type": "random",
       "label": "M3U Proxy API Token",
-      "required": true,
       "env_variable": "M3UE_PROXY_TOKEN",
       "min": 32,
-      "encoding": "hex",
       "hint": "Secure authentication token for M3U proxy service"
     }
   ]
