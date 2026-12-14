@@ -1,108 +1,79 @@
-
 services:
-  m3u-d:
-    image: sparkison/m3u-editor:latest
-    environment:
-      - TZ=${TZ:-Etc/UTC}
-      - APP_URL=${APP_URL}
-      - APP_PORT=36400
-
-      - DB_CONNECTION=pgsql
-      - DB_HOST=localhost
-      #- DB_PORT=5432
-      - DB_DATABASE=m3ue
-      - DB_USERNAME=m3ue
-      - DB_PASSWORD=${PG_PASSWORD}
-
-      # Redis: external container
-      - REDIS_ENABLED=false
-      - REDIS_HOST=redis
-      - REDIS_SERVER_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-
-      # External M3U Proxy
-      - M3U_PROXY_ENABLED=false
-      - M3U_PROXY_PORT=38085
-      - M3U_PROXY_HOST=m3u-proxy
-      - M3U_PROXY_TOKEN=${M3U_PROXY_TOKEN}
-
-    volumes:
-      - ${APP_DATA_DIR}/config:/var/www/config
-      - ${APP_DATA_DIR}/postgres:/var/lib/postgresql/data
-      - ${APP_DATA_DIR}/storage:/var/www/html/storage/app/public
-
-    depends_on:
-      m3u-proxy:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-
+  m3u-redis:
+    image: redis:alpine3.22
     restart: unless-stopped
-
-    #healthcheck:
-    #  test: ["CMD-SHELL", "curl -sf http://127.0.0.1:36400/ || wget -qO- http://127.0.0.1:36400/ >/dev/null || exit 1"]
-    #  interval: 30s
-    #  timeout: 10s
-    #  retries: 5
-    #  start_period: 60s
-
-    x-runtipi:
-      is_main: true
-      internal_port: 36400
+    command: redis-server --port 6379 --appendonly no --save "" --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - ${APP_DATA_DIR}/data/redis:/data
+    healthcheck:
+      test: redis-cli -p 6379 ping
+      interval: 10s
+      timeout: 5s
+      retries: 3
 
   m3u-proxy:
     image: sparkison/m3u-proxy:latest
+    restart: unless-stopped
     environment:
       - API_TOKEN=${M3U_PROXY_TOKEN}
       - PORT=38085
       - REDIS_ENABLED=true
       - REDIS_PORT=6379
       - REDIS_HOST=m3u-redis
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
       - REDIS_DB=6
       - ENABLE_REDIS_POOLING=true
       - LOG_LEVEL=INFO
-
-    restart: unless-stopped
-
     depends_on:
-      redis:
+      m3u-redis:
         condition: service_healthy
-
     healthcheck:
-      test:
-        - CMD
-        - curl
-        - -f
-        - http://127.0.0.1:38085/health?api_token=${M3U_PROXY_TOKEN}
+      test: curl -f http://127.0.0.1:38085/health?api_token=${M3U_PROXY_TOKEN}
       interval: 30s
-      timeout: 5s
+      timeout: 2s
       retries: 12
-      start_period: 10s
 
-  redis:
-    image: redis:7-alpine
-    container_name: m3u-redis
-    command: >
-      redis-server
-      --port 6379
-      --requirepass ${REDIS_PASSWORD}
-      --appendonly no
-      --save ""
-      --maxmemory 256mb
-      --maxmemory-policy allkeys-lru
+  m3u-editor:
+    image: 'sparkison/m3u-editor:latest'
     restart: unless-stopped
-
+    environment:
+      - TZ=${TZ}
+      - APP_URL=http://${APP_DOMAIN}
+      - APP_PORT=36400
+      - ENABLE_POSTGRES=true
+      - PG_DATABASE=m3ue
+      - PG_USER=m3ue
+      - PG_PASSWORD=${PG_PASSWORD}
+      - PG_PORT=5432
+      - DB_CONNECTION=pgsql
+      - DB_HOST=localhost
+      - DB_PORT=5432
+      - DB_DATABASE=m3ue
+      - DB_USERNAME=m3ue
+      - DB_PASSWORD=${PG_PASSWORD}
+      - REDIS_ENABLED=false
+      - REDIS_SERVER_PORT=6379
+      - REDIS_HOST=m3u-redis
+      - M3U_PROXY_ENABLED=false
+      - M3U_PROXY_PORT=38085
+      - M3U_PROXY_HOST=m3u-proxy
+      - M3U_PROXY_TOKEN=${M3U_PROXY_TOKEN}
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/var/www/config
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
+      - ${APP_DATA_DIR}/storage:/var/www/html/storage/app/public
+    depends_on:
+      m3u-proxy:
+        condition: service_healthy
+      m3u-redis:
+        condition: service_healthy
     healthcheck:
-      test:
-        - CMD
-        - redis-cli
-        - -a
-        - ${REDIS_PASSWORD}
-        - ping
-      interval: 10s
-      timeout: 5s
-      retries: 3
+      test: curl -f http://127.0.0.1:36400/up
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    x-runtipi:
+      is_main: true
+      internal_port: 36400
 
 x-runtipi:
   schema_version: 2

@@ -2,58 +2,44 @@
   "name": "M3U Editor",
   "id": "m3u-d",
   "available": true,
-  "exposable": true,
-  "dynamic_config": true,
+  "short_desc": "Full-featured IPTV playlist editor with EPG management",
+  "author": "sparkison",
   "port": 36400,
-  "tipi_version": 1,
-  "version": "latest",
-  "created_at": 1797256980000,
-  "updated_at": 1797256980000,
   "categories": [
     "media",
     "utilities"
   ],
-  "short_desc": "Self-hosted IPTV playlist and EPG manager with streaming proxy.",
-  "description": "M3U Editor provides IPTV playlist management, EPG management, Xtream API support and streaming proxy integration.",
-  "author": "M3U Editor",
-  "source": "https://github.com/m3ue/m3u-editor",
-  "website": "https://m3ue.sparkison.dev/",
+  "description": "M3U Editor is a comprehensive IPTV management platform featuring playlist editing, EPG (Electronic Program Guide) management, Xtream API output, series management with .strm file support, post-processing with custom scripts/webhooks/email, and much more. Supports M3U, M3U8, M3U+, Xtream codes API, XMLTV files, and Schedules Direct integration for EPG data.",
+  "tipi_version": 1,
+  "version": "latest",
+  "source": "https://github.com/sparkison/m3u-editor",
+  "website": "https://sparkison.github.io/m3u-editor-docs",
+  "exposable": true,
+  "dynamic_config": true,
   "supported_architectures": [
     "amd64",
     "arm64"
   ],
+  "created_at": 1797270600000,
+  "updated_at": 1797270600000,
   "form_fields": [
-    {
-      "type": "text",
-      "label": "Application URL",
-      "hint": "Your Runtipi server address.",
-      "default": "http://192.168.1.33",
-      "required": true,
-      "env_variable": "APP_URL"
-    },
-    {
-      "type": "random",
-      "label": "PostgreSQL Password",
-      "hint": "Automatically generated database password.",
-      "min": 32,
-      "env_variable": "PG_PASSWORD",
-      "encoding": "hex"
-    },
-    {
-      "type": "random",
-      "label": "Redis Password",
-      "hint": "Automatically generated Redis password.",
-      "min": 32,
-      "env_variable": "REDIS_PASSWORD",
-      "encoding": "hex"
-    },
     {
       "type": "random",
       "label": "M3U Proxy API Token",
-      "hint": "Automatically generated proxy authentication token.",
-      "min": 64,
+      "required": true,
       "env_variable": "M3U_PROXY_TOKEN",
-      "encoding": "hex"
+      "min": 32,
+      "encoding": "hex",
+      "hint": "Secure authentication token for M3U proxy service"
+    },
+    {
+      "type": "random",
+      "label": "Database Password",
+      "required": true,
+      "env_variable": "PG_PASSWORD",
+      "min": 32,
+      "encoding": "base64",
+      "hint": "PostgreSQL database password"
     }
   ]
 }
