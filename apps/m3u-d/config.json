@@ -17,27 +17,26 @@
   "supported_architectures": ["amd64", "arm64"],
   "form_fields": [
     {
-      "type": "password",
+      "type": "random",
       "label": "PostgreSQL Password",
       "hint": "Password for the embedded PostgreSQL database",
       "min": 32,
-      "required": true,
+      "required": false,
       "env_variable": "M3UE_DB_PASSWORD"
     },
     {
-      "type": "password",
+      "type": "random",
       "label": "Redis Password",
       "min": 32,
-      "required": true,
+      "required": false,
       "env_variable": "M3UE_REDIS_PASSWORD"
     },
     {
-      "type": "password",
+      "type": "random",
       "label": "M3U Proxy API Token",
       "env_variable": "M3UE_PROXY_TOKEN",
       "min": 32,
-      "required": true,
-      "encoding": "hex",
+      "required": false,
       "hint": "Secure authentication token for M3U proxy service"
     }
   ]
