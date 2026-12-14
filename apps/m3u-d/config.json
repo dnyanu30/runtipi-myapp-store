@@ -4,7 +4,7 @@
   "available": true,
   "short_desc": "Full-featured IPTV playlist editor with EPG management",
   "author": "sparkison",
-  "port": 36400,
+  "port": 8833,
   "categories": [
     "media",
     "utilities"
