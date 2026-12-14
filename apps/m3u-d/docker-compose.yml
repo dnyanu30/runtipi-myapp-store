@@ -32,7 +32,7 @@ services:
       timeout: 2s
       retries: 12
 
-  m3u-editor:
+  m3u-d:
     image: 'sparkison/m3u-editor:latest'
     restart: unless-stopped
     environment:
