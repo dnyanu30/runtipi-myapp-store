@@ -14,7 +14,6 @@ services:
       - "192.168.1.33:9191:9191" #Dispatcher
       - "192.168.1.33:36400:36400" #M3U editor
       - "192.168.1.33:38085:38085" #M3U Proxy
-      - "192.168.1.33:5000:5000" #XtreamFilter
     volumes:
       - ${APP_DATA_DIR}/data:/gluetun
       - ${APP_DATA_DIR}/wireguard/wg0.conf:/gluetun/wireguard/wg0.conf
