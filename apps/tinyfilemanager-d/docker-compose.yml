@@ -2,6 +2,7 @@ services:
   tinyfilemanager-d:
     image: tinyfilemanager/tinyfilemanager:master
     restart: unless-stopped
+    container_name: tinyfilemanager
     environment:
       - TZ=${TZ}
     volumes:

@@ -3,6 +3,7 @@ services:
     image: redis:alpine3.22
     network_mode: 'container:gluetun'
     restart: unless-stopped
+    container_name: m3u-redis
     command: redis-server --port 6379 --appendonly no --save "" --maxmemory 256mb --maxmemory-policy allkeys-lru --requirepass ${M3U_PROXY_TOKEN}
     volumes:
       - ${APP_DATA_DIR}/data/redis:/data
@@ -16,6 +17,7 @@ services:
     image: sparkison/m3u-proxy:latest
     network_mode: 'container:gluetun'
     restart: unless-stopped
+    container_name: m3u-proxy
     environment:
       - API_TOKEN=${M3U_PROXY_TOKEN}
       - HOST=0.0.0.0
@@ -40,6 +42,7 @@ services:
     image: 'sparkison/m3u-editor:latest'
     network_mode: 'container:gluetun'
     restart: unless-stopped
+    container_name: m3u-editor
     environment:
       - TZ=${TZ}
       - APP_URL=http://${APP_DOMAIN}

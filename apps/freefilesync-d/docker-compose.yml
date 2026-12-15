@@ -2,6 +2,7 @@ services:
   freefilesync-d:
     image: jlesage/freefilesync:latest
     restart: unless-stopped
+    container_name: freefilesync
     volumes:
       - ${APP_DATA_DIR}/data:/config
       - /opt/appdata:/Source:ro
