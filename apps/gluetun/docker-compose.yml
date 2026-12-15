@@ -32,7 +32,7 @@ services:
       - WIREGUARD_ENDPOINT_PORT=${ENDPOINT_PORT}
       - WIREGUARD_PRESHARED_KEY=${GLUETUN_WG_PRESHARED_KEY}
       - TZ=${TZ}
-      #- FIREWALL_OUTBOUND_SUBNETS=${GLUETUN_LAN_SUBNET}
+      - FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24
     x-runtipi:
       is_main: true
       #internal_port: 8000
