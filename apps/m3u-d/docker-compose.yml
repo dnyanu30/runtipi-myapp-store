@@ -1,6 +1,6 @@
 services:
   m3u-redis:
-    image: redis:alpine3.22
+    image: redis:alpine3.23
     network_mode: 'container:gluetun'
     restart: unless-stopped
     container_name: m3u-redis
