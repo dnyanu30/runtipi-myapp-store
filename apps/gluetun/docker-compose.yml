@@ -16,7 +16,7 @@ services:
       - "192.168.1.33:38085:38085" #M3U Proxy
     volumes:
       - ${APP_DATA_DIR}/data:/gluetun
-      - ${APP_DATA_DIR}/wireguard/wg0.conf:/gluetun/wireguard/wg0.conf
+      #- ${APP_DATA_DIR}/wireguard/wg0.conf:/gluetun/wireguard/wg0.conf
     environment:
       - VPN_SERVICE_PROVIDER=${GLUETUN_PROVIDER}
       - VPN_TYPE=${GLUETUN_TYPE}
