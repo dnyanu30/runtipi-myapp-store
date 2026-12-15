@@ -6,7 +6,7 @@ services:
     container_name: m3u-redis
     command: redis-server --port 6379 --appendonly no --save "" --maxmemory 256mb --maxmemory-policy allkeys-lru --requirepass ${M3U_PROXY_TOKEN}
     volumes:
-      - ${APP_DATA_DIR}/data/redis:/data
+      - /opt/appdata/m3u/data/redis:/data
     healthcheck:
       test: redis-cli -p 6379 -a ${M3U_PROXY_TOKEN} ping
       interval: 10s
@@ -68,9 +68,9 @@ services:
       - M3U_PROXY_HOST=localhost
       - M3U_PROXY_TOKEN=${M3U_PROXY_TOKEN}
     volumes:
-      - ${APP_DATA_DIR}/data/config:/var/www/config
-      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
-      - ${APP_DATA_DIR}/storage:/var/www/html/storage/app/public
+      - /opt/appdata/m3u/data/config:/var/www/config
+      - /opt/appdata/m3u/data/postgres:/var/lib/postgresql/data
+      - /opt/appdata/m3u/storage:/var/www/html/storage/app/public
     depends_on:
       m3u-proxy:
         condition: service_healthy
