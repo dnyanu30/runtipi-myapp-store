@@ -55,7 +55,7 @@ services:
     shm_size: '512mb'
     environment:
       - TZ=${TZ}
-      - APP_URL=https://${APP_DOMAIN}
+      - APP_URL=http://${APP_DOMAIN}
       - APP_PORT=36400
       - LOG_LEVEL=warning
       - ENABLE_POSTGRES=true
@@ -81,7 +81,6 @@ services:
       - M3U_PROXY_ENABLED=false
       - M3U_PROXY_PORT=38085
       - M3U_PROXY_HOST=localhost
-      - M3U_PROXY_URL=http://localhost:38085
       - M3U_PROXY_TOKEN=${M3U_PROXY_TOKEN}
     volumes:
       - /opt/appdata/m3u/data/config:/var/www/config
