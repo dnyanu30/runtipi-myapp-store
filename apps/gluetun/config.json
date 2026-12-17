@@ -7,7 +7,7 @@
   "port": 8000,
   "categories": ["utilities", "network"],
   "description": "Gluetun is a thin VPN client container supporting OpenVPN and WireGuard across dozens of VPN providers, allowing other containers to route traffic through its network stack.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "latest",
   "source": "https://github.com",
   "exposable": false,
@@ -29,6 +29,14 @@
       "label": "VPN Type (wireguard or openvpn)",
       "env_variable": "GLUETUN_TYPE",
       "default": "wireguard",
+      "required": true
+    },
+    {
+      "type": "number",
+      "label": "Enter WG MTU Number",
+      "env_variable": "WG_MTU",
+      "regex": "^[0-9]{4}$",
+      "default": "1400",
       "required": true
     },
     {
