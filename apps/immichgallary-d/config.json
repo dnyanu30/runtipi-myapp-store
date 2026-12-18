@@ -8,12 +8,20 @@
   "categories": ["utilities"],
   "description": "Forked version of original Immich",
   "tipi_version": 7,
-  "version": "v5",
+  "version": "${IMMICH_VERSION}",
   "source": "https://github.com/open-noodle/gallery",
   "exposable": true,
   "supported_architectures": ["arm64", "amd64"],
   "created_at": 1745082405284,
   "updated_at": 1745674974072,
   "dynamic_config": true,
-  "form_fields": []
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Noodle Gallary Version",
+      "env_variable": "IMMICH_VERSION",
+      "default": "v5",
+      "required": true
+    }
+  ]
 }
