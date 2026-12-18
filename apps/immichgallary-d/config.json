@@ -15,5 +15,14 @@
   "created_at": 1745082405284,
   "updated_at": 1745674974072,
   "dynamic_config": true,
-  "form_fields": []
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Gallery Release Tag",
+      "hint": "Docker image tag for Noodle Gallery (e.g., v5, v5.12.0-rc.2)",
+      "default": "v5",
+      "required": false,
+      "env_variable": "IMMICH_VERSION"
+    }
+  ]
 }
