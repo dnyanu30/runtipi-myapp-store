@@ -7,13 +7,13 @@
   "port": 2283,
   "categories": ["utilities"],
   "description": "Forked version of original Immich",
-  "tipi_version": 10,
-  "version": "v5",
+  "tipi_version": 11,
+  "version": "v6",
   "source": "https://github.com/open-noodle/gallery",
   "exposable": true,
   "supported_architectures": ["arm64", "amd64"],
   "created_at": 1745082405284,
-  "updated_at": 1745674974072,
+  "updated_at": 1798317000000,
   "dynamic_config": true,
   "form_fields": []
 }
